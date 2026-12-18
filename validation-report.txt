@@ -1,0 +1,44 @@
+VALIDATION REPORT — RETAIL TRANSACTION CLEANING
+================================================
+
+Input file: retail-sales-raw.csv
+Output file: retail-sales-clean.csv
+
+Validation case 1 — Unique order IDs
+Expected result: Every order_id in the cleaned file is unique.
+Observed result: 500 unique order IDs across 500 cleaned rows.
+Evidence: order_id.is_unique = True
+Status: PASS
+
+Validation case 2 — Valid dates in populated date cells
+Expected result: Every nonblank date parses successfully; invalid source dates are blanked and logged.
+Observed result: 10 blank dates; all populated dates parse successfully.
+Evidence: all populated dates parse = True
+Status: PASS
+
+Validation case 3 — Missing unit prices are traceable
+Expected result: Missing unit_price values are not fabricated and each is recorded in quality-log.csv.
+Observed result: 8 missing unit_price values remain; 8 corresponding log entries exist.
+Evidence: missing-price count matches quality-log entries = True
+Status: PASS
+
+Validation case 4 — Row count reconciles to unique order IDs
+Expected result: Cleaned row count equals the number of distinct order IDs in the source.
+Observed result: Source rows = 525; distinct source order IDs = 500; cleaned rows = 500.
+Evidence: cleaned rows equal distinct source order IDs = True
+Status: PASS
+
+SOURCE ISSUE SUMMARY
+--------------------
+Source rows: 525
+Repeated order ID rows removed: 25
+Distinct order IDs: 500
+Invalid date values among retained orders: 10
+Missing unit_price values among retained orders: 8
+
+LIMITATIONS
+-----------
+- Invalid dates were blanked because the correct dates cannot be inferred from the supplied data.
+- Missing unit prices were left blank because no trustworthy source value was supplied.
+- Duplicate order IDs were handled by retaining the first occurrence. The repeated rows inspected were exact duplicate records.
+- No external or real customer data was used.
