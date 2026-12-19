@@ -1,0 +1,18 @@
+VALIDATION REPORT — RETAIL TRANSACTION CLEANING
+Input rows: 525
+Output rows: 500
+Repeated order ID rows removed: 25
+
+1. Unique order IDs: expected all unique; observed 500 unique IDs.
+Evidence: True. Status: PASS
+
+2. Populated dates parse: expected all nonblank dates valid; observed 10 blank dates.
+Evidence: True. Status: PASS
+
+3. Missing prices traceable: expected every missing price to be logged; observed 8 missing and 8 log entries.
+Evidence: True. Status: PASS
+
+4. Row reconciliation: expected output rows equal distinct source order IDs; observed 500 output rows and 500 distinct source IDs.
+Evidence: True. Status: PASS
+
+Limitations: invalid dates and missing prices are not guessed; they remain blank and are documented in the quality log.
